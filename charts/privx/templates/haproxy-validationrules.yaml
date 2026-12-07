@@ -1,0 +1,25 @@
+apiVersion: ingress.v3.haproxy.org/v3
+kind: ValidationRules
+metadata:
+  name: {{ include "privx.fullname" . }}-haproxy-rules
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "privx.labels" . | nindent 4 }}
+spec:
+  prefix: privx.ssh.com
+  validation_rules:
+    tls-hostname:
+      section: backend
+      namespaces:
+        - {{ .Release.Namespace | quote }}
+      type: string
+      rule: "value.matches('^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$')"
+      template: {{ "http-request set-var(txn.privx_tls_hostname) str({{.}})\ndefault-server sni str({{.}}) verifyhost {{.}}" | quote }}
+
+    max-body-size:
+      section: backend
+      namespaces:
+        - {{ .Release.Namespace | quote }}
+      type: int
+      rule: "value > 0"
+      template: {{ "http-request deny deny_status 413 if { req.body_size gt {{.}} }" | quote }}

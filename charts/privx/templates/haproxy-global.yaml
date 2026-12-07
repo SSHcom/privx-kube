@@ -1,0 +1,9 @@
+apiVersion: ingress.v3.haproxy.org/v3
+kind: Global
+metadata:
+  name: {{ include "privx.fullname" . }}-haproxy-global
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "privx.labels" . | nindent 4 }}
+spec:
+  {{- toYaml .Values.ingress.haproxy.global | nindent 2 }}

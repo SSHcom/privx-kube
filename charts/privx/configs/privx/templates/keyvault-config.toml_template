@@ -20,7 +20,7 @@ clients = [
   "settings:@SETTINGS_CLIENTID@",
   "vault:@VAULT_CLIENTID@",
   "secretsmanager:@SECRETSMANAGER_CLIENTID@",
-  "license-manager:@LICENSE_MANAGER_CLIENTID@",
+  "licensemanager:@LICENSE_MANAGER_CLIENTID@",
   "networkaccessmanager:@NETWORK_ACCESS_MANAGER_CLIENTID@",
   "extenderservice:@EXTENDER_SERVICE_CLIENTID@",
   "dbproxy:@DBPROXY_CLIENTID@",
@@ -32,7 +32,8 @@ backend = "nw:/keyvault/api/v1/"
 core_backend = "fs:@KEYVAULT_PATH@"
 
 # Enable storing key meta data to dbvault/fsvault.
-metadata_storage = false
+# Deprecated - Do not change.
+metadata_storage = true
 
 # Filesystem vault configuration
 [fsvault]

@@ -1,22 +1,28 @@
-# **Breaking Changes in PrivX 45.X**:
+# **Breaking Changes**
+
+## HAProxy Ingress Controller Annotations
+
+The HAProxy Ingress Controller 3.4 release removed configuration-snippet annotations. This release replaces these annotations with Global, Defaults and ValidationRules resources, following HAProxy’s recommendation to use custom resources and validated custom annotations. Existing deployments must update their controller configuration as described in the upgrade instructions.
+
+## NGINX Port Behavior
 
 The nginx port behavior has changed in PrivX 45 to fix client certificate authentication.
 Because of this, rollback to PrivX 44 or older may fail if the old `nginx-config`
 ConfigMap is not restored before `helm rollback`.
 
-Before starting the upgrade, back up the current `nginx-config`:
+## **PrivX 46: logging defaults**
 
-```bash
-kubectl get configmap nginx-config -n privx -o yaml > nginx-config.backup.yaml
-```
+Starting with PrivX 46, the Helm chart’s default log level changes
+from DEBUG to INFO, and the default trace level changes from 3 to 0.
+This reduces logging verbosity by default.
 
-If you need to rollback, first run the `restore.yaml` step of the rollback
-procedure. After that, re-apply the backed up ConfigMap and only then run the
-`helm rollback` command:
+No action is required if you already explicitly override these settings
+through a custom values file or Helm parameters.
 
-```bash
-kubectl apply -f nginx-config.backup.yaml
-```
+To retain the previous behavior, set `level.log: DEBUG` and
+`level.trace: 3` for the affected services in your custom Helm values
+file or deployment parameters. Keep these overrides separate from
+the chart’s bundled `values.yaml` so they persist across upgrades.
 
 # privx-kube
 
@@ -39,6 +45,7 @@ For a list of Kubernetes resources that are deployed, please check
 - Kubernetes >= 1.23
 - Kubectl >= 1.23
 - Helm >= 3.6.X
+- HAProxy Ingress Controller >= 3.2.0
 - Volume/Storage requirements as described below
 
 ### Volume Requirements
@@ -64,6 +71,10 @@ The helm chart for PrivX makes a few assumptions and those have to be in place
 for PrivX to work.
 
 ### Ingress Controller
+
+The provided Helm chart requires HAProxy Kubernetes Ingress Controller **3.2 or newer**, with the v3 Global, Defaults and ValidationRules CRDs installed. This refers to the controller version, not the Helm chart version.
+
+Configure the controller using the settings provided in [values-overrides/ingress.yaml](values-overrides/ingress.yaml). The PrivX chart creates the resources but does not configure the controller to consume them.
 
 As in any kubernetes cluster, a gateway or ingress is required to reach the
 application. PrivX uses the HAProxy Ingress Controller as the ingress controller.
@@ -192,6 +203,12 @@ helm install \
     privx charts/privx/
 ```
 
+## Monitoring PrivX with OpenTelemetry
+
+Metric export is disabled by default. To export PrivX metrics to an OpenTelemetry
+Collector, configure `privx.telemetry` in your Helm values override file. For
+instructions, see [Enabling Metric Export on Kubernetes](https://privx.docs.ssh.com/v46/docs/advanced-configuration/monitoring-privx-with-opentelemetry#enabling-metric-export-on-kubernetes).
+
 # PrivX Version Upgrade
-For upgrading privx to the current version, follow the instructions [here](charts/privx/migrations/45/README.md). Review
+For upgrading privx to the current version, follow the instructions [here](charts/privx/migrations/46/README.md). Review
 the release-specific breaking changes before starting the upgrade.
