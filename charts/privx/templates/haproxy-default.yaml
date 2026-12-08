@@ -1,0 +1,12 @@
+# HAProxy Ingress Controller 3.4 adds replacement servers through the Runtime API.
+# SNI need to be defined via the Defaults so new servers receive the correct TLS hostname.
+# The tls-hostname validation rule sets this variable for each request.
+apiVersion: ingress.v3.haproxy.org/v3
+kind: Defaults
+metadata:
+  name: {{ include "privx.fullname" . }}-haproxy-defaults
+  namespace: {{ .Release.Namespace | quote }}
+spec:
+  name: haproxytech
+  default_server:
+    sni: var(txn.privx_tls_hostname)

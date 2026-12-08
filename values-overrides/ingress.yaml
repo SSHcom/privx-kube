@@ -26,3 +26,12 @@ config:
 
 service:
   externalTrafficPolicy: Local
+
+# Merge into the HAProxy controller's Helm values, preserving existing extraArgs.
+controller:
+  config:
+    cr-global: privx/privx-haproxy-global
+    cr-defaults: privx/privx-haproxy-defaults
+  extraArgs:
+    - --custom-validation-rules=privx/privx-haproxy-rules
+    - --enable-custom-annotations-on-ingress

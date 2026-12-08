@@ -5,6 +5,10 @@
 ##########################################################################################
 
 [GLOBAL]
+[GLOBAL.telemetry]
+# Runtime break-glass switch. Changes do not require a service restart.
+disabled = false
+
 [GLOBAL.audit]
 # Folder for audit trail data.
 data_folder = "/var/privx/audit/"
@@ -123,7 +127,8 @@ ephemeralkey_ecdsa_size = 384
 # Enable ICAP for RDP web UI file transfers
 icap_for_rdp_proxy = false
 
-# Enable ICAP for RDP native client file transfers
+# Enable ICAP for files copied and pasted through native RDP connections.
+# Enabling this disables sharing of local drives and folders.
 icap_for_rdp_mitm = false
 
 # Enable ICAP for SSH web UI file transfers (not implemented yet)
@@ -1179,6 +1184,17 @@ extender_connect_timeout_sec = 10
 #   "parameters": "router specific parameter string"
 # }
 routers = '[]'
+
+[NETWORK-ACCESS-MANAGER.direct]
+# Enable PrivX Direct network access setup.
+# For successful startup, the Orchestrator address must be set as well
+enabled = false
+
+# Gateway Orchestrator public IP or FQDN
+gateway_orchestrator_address = ""
+
+# Gateway Orchestrator Port
+gateway_orchestrator_port = 443
 
 [NETWORK-ACCESS-MANAGER.auditevents]
 # skip_list sets the IDs of auditevents ignored from persisting to db.

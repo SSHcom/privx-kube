@@ -91,7 +91,7 @@ spec:
             - name: SMARTCARD_LOG_LEVEL
               value: "{{ $service.level.log | default "INFO" }}"
             - name: SSH_TRACE
-              value: "{{ $service.level.trace | default "1" }}"
+              value: "{{ $service.level.trace | default "0" }}"
             - name: SSH_AUDIT_PRIORITY
               value: "{{ $globalContext.Values.privx.audit.priority | default "6" }}"
             {{- if $service.licenseCode }}
@@ -106,6 +106,16 @@ spec:
             {{- if $licenseProfile }}
             - name: LICBE_PROFILE
               value: {{ $licenseProfile | quote }}
+            {{- end }}
+            {{- $serviceEnvironmentNames := dict }}
+            {{- range $service.environment }}
+              {{- $_ := set $serviceEnvironmentNames .name true }}
+            {{- end }}
+            {{- range $name, $value := $globalContext.Values.privx.telemetry }}
+              {{- if not (hasKey $serviceEnvironmentNames $name) }}
+            - name: {{ $name }}
+              value: {{ $value | toString | quote }}
+              {{- end }}
             {{- end }}
             {{- with $service.environment }}
               {{- toYaml . | nindent 12 }}

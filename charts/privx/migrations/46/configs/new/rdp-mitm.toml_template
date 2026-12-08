@@ -7,6 +7,10 @@ keyvault_secret = "@RDPMITM_SECRET@"
 # Default port for rdp-mitm
 listen_port = 8093
 
+# Directory for temporary ICAP scan files from RDP native client clipboard file transfers.
+# Custom directories must exist and be writable by privx.
+icap_scan_directory = "/tmp/rdp-mitm-drive/scan/"
+
 [tls]
 # Microservice https server settings
 enable_https_server = true
