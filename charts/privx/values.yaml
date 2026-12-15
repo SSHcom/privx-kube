@@ -116,7 +116,7 @@ privxRepository: public.ecr.aws/sshprivx
 
 # Global value to define the PrivX images' version tag.
 # Individual microservices/jobs can override this.
-privxVersion: "45.0"
+privxVersion: "45.1"
 
 # Global value to define the default image pull policy.
 # Individual microservices/jobs can override this.
@@ -2854,7 +2854,7 @@ ms:
     image:
       name: nginx
       repository: ~
-      tag: "45.0-1"
+      tag: ~
       pullPolicy: ~
 
     imagePullSecrets:
