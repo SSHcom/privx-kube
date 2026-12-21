@@ -78,7 +78,7 @@ spec:
               value: "{{ $env.value }}"
               {{- end}}
             {{- end}}
-          {{- if not $job.useGlobalPodSecurityContext }}
+          {{- if $job.useGlobalPodSecurityContext }}
             {{- range $env := $job.environment }}
               {{- if eq $env.name "PRIVX_USER" }}
             - name: "{{ $env.name }}"
